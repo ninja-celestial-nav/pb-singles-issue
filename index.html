@@ -331,6 +331,7 @@ var TKP = 'https://thekitchenpickle.com/blogs/tips/understanding-singles-pickleb
 var PBC = 'https://pickleball.com/docs/en/article/complete-pickleball-rules-guide-1';
 var DINK26 = 'https://www.thedinkpickleball.com/7-new-usap-pickleball-rules-for-2026-you-need-to-know/';
 var PPA_FU = 'https://ppatour.com/athlete/ryan-fu';
+var FILM = 'https://pb-singles-issue.vercel.app/film';
 
 var V_FU = {id: 'lkDbjmI9Evs', ch: 'Ryan Fu', t: 'Pro Pickleball Singles Tips'};
 
@@ -520,6 +521,8 @@ function cover(){
        '<p class="disc" style="margin:12px 0 0">' + T(COVER.disc) + '</p></div>';
   h += '<div class="card"><h3>' + T(COVER.coachT) + '</h3><p style="margin-top:0;font-size:16px">' + T(COVER.coachP) + '</p>' +
        '<a class="btn pill" href="' + BOOK + '" target="_blank" rel="noopener">' + T(COVER.coachB) + '</a></div>';
+  h += '<div class="card"><h3>' + T(['3D 影片版', 'The 3D film']) + '</h3><p style="margin-top:0;font-size:16px">' + T(['小忍者示範深發、接發上網、第三拍決策與角度中分線，約 3 分鐘，中英雙語。', 'The little ninja walks through the deep serve, return and approach, the third shot and the bisector in about three minutes, in Chinese or English.']) + '</p>' +
+       '<a class="btn" href="' + FILM + (lang === 'en' ? '?lang=en' : '') + '" target="_blank" rel="noopener">' + T(['▶ 播放 3D 影片', '▶ Watch the 3D film']) + '</a></div>';
   h += '<div class="note"><div class="sec first" style="border:0;margin:0 0 4px;padding:0">' + T(COVER.edT) + '</div><p class="disc">' + T(COVER.ed) + '</p></div>';
   h += '<div class="note"><div class="sec first" style="border:0;margin:0 0 4px;padding:0">' + T(UI.glT) + '</div><p class="disc">' + T(UI.gl) + '</p></div>';
   h += '</div></div>' + endRow(2, '') + '</div></section>';
@@ -573,6 +576,7 @@ function corner(){
   h += '<p class="alt">' + T(['還沒湊齊人？', 'No group yet? ']) + '<a href="' + DM + '" target="_blank" rel="noopener">' +
     T(['IG 私訊 @ninjapbtw，幫你配對開課 ↗', 'DM @ninjapbtw on Instagram to be matched into a class ↗']) + '</a></p>';
   h += '<p class="alt">' + T(['延伸閱讀：', 'More reading: ']) + '<a href="' + HAND + '" target="_blank" rel="noopener">' + T(['NinjaPB 線上戰術手冊 ↗', 'NinjaPB online tactics handbook ↗']) + '</a></p>';
+  h += '<p class="alt">' + T(['3D 影片版：', 'The 3D film: ']) + '<a href="' + FILM + (lang === 'en' ? '?lang=en' : '') + '" target="_blank" rel="noopener">' + T(['一個人顧全場 ▶', 'One player, the whole court ▶']) + '</a></p>';
   h += '</div></div>';
   h += '<div class="sec" style="margin-top:30px">' + T(COVER.codeT) + '</div><p class="disc">' + T(CORNER.perk) + '</p>' + codeRow(REF);
   h += '<p class="disc" style="margin-top:34px">' + T(CORNER.disc2) + '</p>';
