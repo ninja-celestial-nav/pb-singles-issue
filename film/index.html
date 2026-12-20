@@ -2515,6 +2515,33 @@ $('#slow').onclick = () => { RATE = RATE === 1 ? .5 : 1; $('#slow').classList.to
 
 boot();
 
+// ---------------------------------------------------------------- embed mode (the magazine cover's player)
+if (qs.get('embed') === '1') {
+  document.documentElement.classList.add('embed');
+  const MAG = 'https://pb-singles-issue.vercel.app';
+  const closeFilm = () => { try { parent.postMessage({ npbFilm: 'close' }, '*'); } catch (e) { } };
+  const unlock = () => { if (AU.ctx && AU.ctx.state !== 'running') { try { AU.ctx.resume(); } catch (e) { } } };
+  addEventListener('click', e => {
+    unlock();
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const h = a.href.split('#')[0].split('?')[0];
+    if (h === MAG || h === MAG + '/') { e.preventDefault(); e.stopPropagation(); closeFilm(); }
+  }, true);
+  addEventListener('keydown', e => {
+    unlock();
+    if (e.key === 'Escape' && !$('#sheet').classList.contains('on') && !ORB.on) closeFilm();
+  }, true);
+  if (qs.get('autoplay') === '1') {
+    start();
+    // the cover's click may not carry into this frame (Safari): play muted and say how to turn sound on
+    setTimeout(() => {
+      if (AU.ctx && AU.ctx.state === 'running') return;
+      AU.on = false; if (AU.master) AU.master.gain.value = 0; $('#sw').style.display = 'none';
+      toast(LANG === 'en' ? 'Tap the speaker for sound' : '點右上角喇叭開啟聲音');
+    }, 900);
+  }
+}
+
 }
 </script>
 </body>
